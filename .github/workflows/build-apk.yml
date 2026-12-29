@@ -45,6 +45,9 @@ jobs:
           for label in ("Company & History", "Gokul Videos", "Our Products", "Photo Gallery"):
               assert label in html, f"Missing public home tile: {label}"
           assert "Gokul Employee Login" in html
+          for label in ("Salary Details", "Monthly Payslip", "PF Details", "Attendance", "Leave", "My Profile"):
+              assert label in html, f"Missing employee portal module: {label}"
+          assert "કંપનીનો ડેટા બાકી" in html, "Private payroll modules must remain locked"
           assert "કોઈ Salary કે PF ડેટા આ પેજમાં સંગ્રહાતો નથી" in html
           assert "requestEmployeeAccess" in html
           assert 'id="appViewer"' in html, "Missing in-app content viewer"
