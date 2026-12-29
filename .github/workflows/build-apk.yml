@@ -62,6 +62,11 @@ jobs:
           assert "SingBhujiya_FOP.png" in html and "StrawberryWaferBiscuit_FOP.png" in html and "Bhakharvadi_FOP.png" in html and "SaltyPunch_FOP.png" in html, "Missing snack wallpaper product layers"
           assert "Premium colourful Gokul refresh" in html
           assert "Gokul Videos" in html
+          assert 'id="snack-wallpaper"' in html, "Missing fixed product photo wallpaper layer"
+          assert "position:fixed;inset:0;z-index:0" in html, "Product photo wallpaper must stay fixed while page scrolls"
+          assert "grid-template-columns:repeat(5" in html, "Missing small product-photo mosaic grid"
+          assert "Aloo_SevF_OP.png" in html and "ChanaDal_FOP.png" in html and "ChocolateWaferBiscuit_FOP.png" in html, "Missing diverse official Gokul product packshots"
+          assert html.count('id="snack-wallpaper"') == 1, "Wallpaper layer must be unique"
           assert "https://www.youtube.com/@gokulsnacks/videos" in html, "All official videos must open the channel Videos tab"
           assert "https://gokulsnacks.com/collections/all" in html, "Missing complete official product catalogue"
           assert "https://gokulsnacks.com/pages/all-categories" in html, "Missing official product categories"
