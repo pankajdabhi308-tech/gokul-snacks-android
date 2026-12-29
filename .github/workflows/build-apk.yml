@@ -48,7 +48,7 @@ jobs:
           assert "કોઈ Salary કે PF ડેટા આ પેજમાં સંગ્રહાતો નથી" in html
           assert "requestEmployeeAccess" in html
           assert "Premium colourful Gokul refresh" in html
-          assert "GokulApp.openInApp" in html
+          assert "link.target='_self'" in html
           assert "Gokul Videos" in html
           assert "GOKUL_KEYSTORE_BASE64" not in html
           product_images = html.count("https://gokulsnacks.com/cdn/shop/files/")
@@ -59,8 +59,8 @@ jobs:
           PY
       - name: Validate in-app navigation bridge
         run: |
-          grep -q "addJavascriptInterface(new AppBridge(), \\\"GokulApp\\\")" app/src/main/java/com/gokulsnacks/history/MainActivity.java
-          grep -q "view.loadUrl(uri.toString())" app/src/main/java/com/gokulsnacks/history/MainActivity.java
+          grep -q "view.loadUrl(url)" app/src/main/java/com/gokulsnacks/history/MainActivity.java
+          grep -q "docs.google.com/gview" app/src/main/java/com/gokulsnacks/history/MainActivity.java
       - name: Build debug APK
         run: gradle assembleDebug
       - name: Upload APK
