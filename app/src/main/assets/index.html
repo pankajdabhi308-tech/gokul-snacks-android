@@ -99,19 +99,9 @@ function showHome(){document.querySelectorAll('main>.panel').forEach(x=>x.classL
 function showSection(id){document.querySelectorAll('main>.panel').forEach(x=>x.classList.add('hidden'));const el=document.getElementById(id);if(el){el.classList.remove('hidden');el.scrollIntoView({behavior:'smooth',block:'start'})}}
 function requestEmployeeAccess(e){e.preventDefault();document.getElementById('employeeMsg').textContent='સુરક્ષિત OTP અને કંપની payroll/PF backend હજી જોડાયેલ નથી. તેથી આ તબક્કે Login અથવા Salary/PF ડેટા બતાવાતો નથી. તમારી વિગતો ક્યાંય મોકલવામાં કે સંગ્રહવામાં આવી નથી.'}
 
-/* Keep every clicked public link inside the Gokul app's WebView. */
+/* Open clicked web links in the same in-app WebView. */
 document.addEventListener('click',function(event){
  const link=event.target.closest('a[href]');
- if(!link)return;
- const href=link.href;
- if(!/^https?:\\/\\//i.test(href))return;
- event.preventDefault();
- event.stopPropagation();
- if(window.GokulApp && typeof window.GokulApp.openInApp==='function'){
-   window.GokulApp.openInApp(href);
- }else{
-   window.location.href=href;
- }
+ if(link && /^https?:\/\//i.test(link.href)) link.target='_self';
 },true);
-
 </script></body></html>
