@@ -2,7 +2,6 @@ package com.gokulsnacks.history;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
@@ -23,49 +22,31 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setMediaPlaybackRequiresUserGesture(true);
         settings.setSupportMultipleWindows(false);
-        web.addJavascriptInterface(new AppBridge(), "GokulApp");
         web.setWebViewClient(new WebViewClient() {
-            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                Uri uri = request.getUrl();
-                String scheme = uri.getScheme();
-                if ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
-                    view.loadUrl(uri.toString());
-                    return true;
-                }
+            private boolean openInsideApp(WebView view, String rawUrl) {
+                try {
+                    Uri uri = Uri.parse(rawUrl);
+                    String scheme = uri.getScheme();
+                    if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) return true;
+                    if (uri.getHost() == null) return true;
+                    String url = uri.toString();
+                    if (url.toLowerCase().matches(".*\\.pdf([?#].*)?$")) {
+                        url = "https://docs.google.com/gview?embedded=1&url=" + Uri.encode(url);
+                    }
+                    view.loadUrl(url);
+                } catch (Exception ignored) { }
                 return true;
             }
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return openInsideApp(view, request.getUrl().toString());
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                Uri uri = Uri.parse(url);
-                String scheme = uri.getScheme();
-                if ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
-                    view.loadUrl(url);
-                }
-                return true;
+                return openInsideApp(view, url);
             }
         });
         web.setWebChromeClient(new WebChromeClient());
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
-    }
-
-    private class AppBridge {
-        @JavascriptInterface public void openInApp(String rawUrl) {
-            runOnUiThread(() -> {
-                try {
-                    Uri uri = Uri.parse(rawUrl);
-                    String scheme = uri.getScheme();
-                    if (("https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme))
-                            && uri.getHost() != null) {
-                        String url = uri.toString();
-                        if (url.toLowerCase().matches(".*\\\\.pdf([?#].*)?$")) {
-                            url = "https://docs.google.com/gview?embedded=1&url=" +
-                                    Uri.encode(url);
-                        }
-                        web.loadUrl(url);
-                    }
-                } catch (Exception ignored) { }
-            });
-        }
     }
 
     @Override public void onBackPressed() {
