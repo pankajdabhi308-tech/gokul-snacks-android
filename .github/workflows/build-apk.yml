@@ -47,6 +47,11 @@ jobs:
           assert "Gokul Employee Login" in html
           assert "કોઈ Salary કે PF ડેટા આ પેજમાં સંગ્રહાતો નથી" in html
           assert "requestEmployeeAccess" in html
+          assert 'id="appViewer"' in html, "Missing in-app content viewer"
+          assert "function openInApp" in html, "Missing in-app link/video/file handler"
+          assert "બધા વીડિયો એપમાં જુઓ" in html, "Missing in-app all-videos entry"
+          assert "docs.google.com/gview" in html, "Missing in-app office/PDF viewer"
+          assert "pic.currentSrc" in html, "Gallery images are not clickable in-app"
           assert "Premium colourful Gokul refresh" in html
           assert "link.target='_self'" in html
           assert "Gokul Videos" in html
@@ -112,7 +117,7 @@ jobs:
           set -euo pipefail
           APK="app/build/outputs/apk/release/app-release.apk"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -E "package: name='com.gokulsnacks.history'|versionCode='2'|versionName='1.1.0'"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -E "package: name='com.gokulsnacks.history'|versionCode='3'|versionName='1.2.0'"
       - name: Upload final release APK
         uses: actions/upload-artifact@v4
         with:
