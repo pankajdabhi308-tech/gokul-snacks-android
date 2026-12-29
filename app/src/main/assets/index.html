@@ -107,6 +107,10 @@ footer{background:linear-gradient(110deg,#111b3a,#312e81,#164e63)}
 </div></section>
 <section class="panel employee" id="employee"><div class="employee-grid"><div><div class="kicker" style="color:#1769e0">Private employee area</div><h2>Gokul Employee Login 🔒</h2><p>આ વિભાગ ફક્ત કંપનીના અધિકૃત કર્મચારીઓ માટે છે. સફળ સુરક્ષિત Login પછી જ કર્મચારી પોતાનો Salary, PF અને માસિક payslip જોઈ શકશે.</p><div class="notice">સુરક્ષા માટે ફક્ત નામ અને IDથી પગાર/PF બતાવવામાં નહીં આવે. OTP, અધિકૃત Employee ID રેકોર્ડ અને કંપનીના payroll/PF ડેટા સાથે backend જોડાયા પછી જ ખાનગી માહિતી દેખાશે.</div></div><form class="employee-form" onsubmit="requestEmployeeAccess(event)"><label for="empName">કર્મચારીનું પૂરું નામ</label><input id="empName" name="empName" autocomplete="name" placeholder="તમારું નામ" required><label for="empId">Employee ID</label><input id="empId" name="empId" placeholder="તમારી કંપની ID" required><button class="btn" type="submit">Employee Login / OTP</button><div id="employeeMsg" class="notice" role="status">હાલ Login સેવા જોડવાની બાકી છે. કોઈ Salary કે PF ડેટા આ પેજમાં સંગ્રહાતો નથી.</div></form></div></section>
 </main>
+<div class="viewer" id="appViewer" role="dialog" aria-modal="true" aria-label="In-app content viewer">
+ <div class="viewerbar"><strong id="viewerTitle">Gokul Snacks</strong><button class="viewerclose" onclick="closeInApp()">✕ બંધ કરો</button></div>
+ <iframe class="viewerframe" id="viewerFrame" title="Gokul content" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+</div>
 <footer><div class="foot"><div><strong>Gokul Snacks</strong><p>કંપનીની જાહેર માહિતી, વીડિયો અને પ્રોડક્ટ્સ. કર્મચારીની ખાનગી માહિતી માત્ર સુરક્ષિત અધિકૃત Login દ્વારા જ ઉપલબ્ધ થશે.</p></div><div class="footlinks"><a target="_blank" rel="noopener" href="https://gokulsnacks.com">Official Website</a><a target="_blank" rel="noopener" href="https://gokulsnacks.com/collections/all">Shop Products</a><a href="#employee">Employee Login</a></div></div></footer>
 <script>
 let currentSlide=0;const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dots button')];
