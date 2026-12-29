@@ -72,7 +72,7 @@ jobs:
           assert "https://gokulsnacks.com/pages/all-categories" in html, "Missing official product categories"
           assert "function openOfficial" in html and "window.location.href=url" in html, "Official pages must load as top-level WebView pages, not blocked iframes"
           assert "https://www.youtube.com/results?search_query=" not in html, "Do not send users to generic YouTube search results"
-          assert "backdrop-filter:blur(3px)" in html, "Wallpaper must remain visible behind translucent content cards"
+          assert "backdrop-filter:blur(1.5px)" in html, "Wallpaper must remain visible behind translucent content cards"
           assert "Gokul — Official Photo Gallery" in html, "Missing in-app official photo gallery action"
           assert "GOKUL_KEYSTORE_BASE64" not in html
           product_images = html.count("https://gokulsnacks.com/cdn/shop/files/")
