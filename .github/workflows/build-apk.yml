@@ -54,14 +54,21 @@ jobs:
           assert "requestEmployeeAccess" in html
           assert 'id="appViewer"' in html, "Missing in-app content viewer"
           assert "function openInApp" in html, "Missing in-app link/video/file handler"
-          assert "window.location.href=url;return;" in html, "YouTube results must remain inside the app WebView"
+          assert "window.location.href=url;" in html, "Official pages must load as top-level WebView pages"
           assert "બધા વીડિયો એપમાં જુઓ" in html, "Missing in-app all-videos entry"
-          assert "docs.google.com/gview" in html, "Missing in-app office/PDF viewer"
+          assert "function openOfficial" in html, "Missing top-level in-app official page navigation"
           assert "pic.currentSrc" in html, "Gallery images are not clickable in-app"
           assert "Full-page Gokul snack-product wallpaper" in html, "Missing full-page snack wallpaper"
           assert "SingBhujiya_FOP.png" in html and "StrawberryWaferBiscuit_FOP.png" in html and "Bhakharvadi_FOP.png" in html and "SaltyPunch_FOP.png" in html, "Missing snack wallpaper product layers"
           assert "Premium colourful Gokul refresh" in html
           assert "Gokul Videos" in html
+          assert "https://www.youtube.com/@gokulsnacks/videos" in html, "All official videos must open the channel Videos tab"
+          assert "https://gokulsnacks.com/collections/all" in html, "Missing complete official product catalogue"
+          assert "https://gokulsnacks.com/pages/all-categories" in html, "Missing official product categories"
+          assert "function openOfficial" in html and "window.location.href=url" in html, "Official pages must load as top-level WebView pages, not blocked iframes"
+          assert "https://www.youtube.com/results?search_query=" not in html, "Do not send users to generic YouTube search results"
+          assert "backdrop-filter:blur(3px)" in html, "Wallpaper must remain visible behind translucent content cards"
+          assert "Gokul — Official Photo Gallery" in html, "Missing in-app official photo gallery action"
           assert "GOKUL_KEYSTORE_BASE64" not in html
           product_images = html.count("https://gokulsnacks.com/cdn/shop/files/")
           assert product_images >= 8, f"Expected official company/product image references, got {product_images}"
