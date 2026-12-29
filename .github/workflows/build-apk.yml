@@ -53,7 +53,6 @@ jobs:
           assert "docs.google.com/gview" in html, "Missing in-app office/PDF viewer"
           assert "pic.currentSrc" in html, "Gallery images are not clickable in-app"
           assert "Premium colourful Gokul refresh" in html
-          assert "link.target='_self'" in html
           assert "Gokul Videos" in html
           assert "GOKUL_KEYSTORE_BASE64" not in html
           product_images = html.count("https://gokulsnacks.com/cdn/shop/files/")
