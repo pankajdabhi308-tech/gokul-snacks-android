@@ -16,10 +16,10 @@
 ## Media / Products
 - બે જાહેર Gokul વીડિયો એમ્બેડ કરેલા છે.
 - પ્રોડક્ટ્સ સત્તાવાર Gokul Snacks product pages સાથે જોડાયેલા છે; ભાવ અને stock માટે official website જ માન્ય છે.
-- Company photo gallery સત્તાવાર About Us / Instagram પર લઈ જાય છે. App repositoryમાં હાલ સ્વતંત્ર approved company-photo/video assets ઉપલબ્ધ નથી, તેથી generic અથવા બનાવટી company photos બતાવવામાં આવતા નથી.
+- Hero banners અને Photo Galleryમાં Gokul Snacksની સત્તાવાર About Us/Quality pagesના ફોટા online load થાય છે; product cardsમાં verified official product pack images છે. Internet connection જરૂરી છે.
 
 ## Build
-- GitHub Actions workflow Java 17 અને Gradle 8.9 વડે Debug APK બનાવે છે.
+- Android app version 1.1.0; GitHub Actions workflow Java 17 અને Gradle 8.9 વડે Debug APK બનાવે છે.
 - APK માત્ર CI સફળ થયા પછી જ ઉપલબ્ધ ગણાશે.
 - Debug APK final release-signed APK નથી. Release workflow માટે ownerએ GitHub Actions secrets `GOKUL_KEYSTORE_BASE64`, `GOKUL_KEYSTORE_PASSWORD`, `GOKUL_KEY_ALIAS`, `GOKUL_KEY_PASSWORD` set કર્યા પછી જ release-signed APK બનાવી શકાય.
 - Firebase billing અથવા કોઈ paid service સક્રિય કરેલી નથી.
