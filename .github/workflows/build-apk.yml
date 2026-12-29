@@ -47,6 +47,9 @@ jobs:
           assert "Gokul Employee Login" in html
           assert "કોઈ Salary કે PF ડેટા આ પેજમાં સંગ્રહાતો નથી" in html
           assert "requestEmployeeAccess" in html
+          assert "Premium colourful Gokul refresh" in html
+          assert "GokulApp.openInApp" in html
+          assert "Gokul Videos" in html
           assert "GOKUL_KEYSTORE_BASE64" not in html
           product_images = html.count("https://gokulsnacks.com/cdn/shop/files/")
           assert product_images >= 8, f"Expected official company/product image references, got {product_images}"
@@ -54,6 +57,10 @@ jobs:
               assert product in html, f"Missing official product image: {product}"
           print(f"Home validation passed: {product_images} official image references")
           PY
+      - name: Validate in-app navigation bridge
+        run: |
+          grep -q "addJavascriptInterface(new AppBridge(), \\\"GokulApp\\\")" app/src/main/java/com/gokulsnacks/history/MainActivity.java
+          grep -q "view.loadUrl(uri.toString())" app/src/main/java/com/gokulsnacks/history/MainActivity.java
       - name: Build debug APK
         run: gradle assembleDebug
       - name: Upload APK
