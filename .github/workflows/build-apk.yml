@@ -48,6 +48,8 @@ jobs:
           for label in ("Salary Details", "Monthly Payslip", "PF Details", "Attendance", "Leave", "My Profile"):
               assert label in html, f"Missing employee portal module: {label}"
           assert "કંપનીનો ડેટા બાકી" in html, "Private payroll modules must remain locked"
+          assert 'id="empMobile"' in html, "Missing registered mobile input"
+          assert 'id="empOtp"' in html and "disabled" in html, "OTP entry must remain disabled until provider is connected"
           assert "કોઈ Salary કે PF ડેટા આ પેજમાં સંગ્રહાતો નથી" in html
           assert "requestEmployeeAccess" in html
           assert 'id="appViewer"' in html, "Missing in-app content viewer"
