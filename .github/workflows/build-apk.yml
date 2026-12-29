@@ -66,7 +66,7 @@ jobs:
           assert "position:fixed;inset:0;z-index:0" in html, "Product photo wallpaper must stay fixed while page scrolls"
           assert "grid-template-columns:repeat(5" in html, "Missing small product-photo mosaic grid"
           assert "rotate(-8deg)" in html and "rotate(7deg)" in html and "rotate(13deg)" in html, "Wallpaper products must be scattered at mixed angles"
-          assert "opacity:.17" in html, "Wallpaper must remain very light"
+          assert "opacity:.065" in html, "Wallpaper must remain very light"
           assert "NylonSev_BOP.png" in html and "NylonSev_Creative.png" in html, "Missing official snack appearance images alongside packs"
           assert html.count('<img loading="eager" decoding="async"') >= 37, "Wallpaper should include a dense set of small images"
           assert "Aloo_SevF_OP.png" in html and "ChanaDal_FOP.png" in html and "ChocolateWaferBiscuit_FOP.png" in html, "Missing diverse official Gokul product packshots"
