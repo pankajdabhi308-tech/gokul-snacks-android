@@ -1,9 +1,30 @@
-# Gokul Snacks Android project
+# Gokul Snacks Android App
 
-- App launch opens the Gokul Snacks History interface.
-- Gokul History is public; it does not ask for mobile number, OTP or password.
-- Gokul Employee is intentionally locked until company approval, verified employee data and secure authentication/backend are ready.
-- No Firebase billing or paid service is enabled in this project.
-- APK build workflow: GitHub Actions automatically builds a debug APK after source changes on main. Download the Gokul-Snacks-APK artifact after the workflow succeeds.
+## હાલનો UI સુધારો
+- Home screen હવે SmartDeal India જેવી clean marketplace-style layout ધરાવે છે.
+- ચાર જાહેર વિભાગો: Company & History, Gokul Videos, Our Products અને Photo Gallery.
+- ઉપર ચાર-slide promotional hero/banner અને mobile responsive cards.
+- જાહેર માહિતી જોવા કોઈ login જરૂરી નથી.
+- Employee Login અલગ અને નીચે રાખ્યું છે.
 
-આ પ્રોજેક્ટનો APK GitHub Actions દ્વારા બનાવવામાં આવશે. સફળ build પહેલાં કોઈ APK તૈયાર હોવાનો દાવો કરવામાં આવતો નથી.
+## Employee Salary & PF — સુરક્ષા સ્થિતિ
+- માત્ર Employee Name અને ID પૂરતા authentication નથી.
+- વાસ્તવિક Salary, PF અને payslip બતાવવા Firebase Phone OTP, અધિકૃત Employee ID roster, company payroll/PF data source અને server-side authorization જરૂરી છે.
+- આ backend હજી જોડાયેલ નથી; તેથી UI કોઈ ખોટો salary/PF આંકડો બતાવતું નથી અને formની વિગતો ક્યાંય મોકલતું કે સંગ્રહતું નથી.
+- કંપનીની અધિકૃત પરવાનગી અને સુરક્ષિત data integration પછી જ આ વિભાગ ચાલુ થશે.
+
+## Media / Products
+- બે જાહેર Gokul વીડિયો એમ્બેડ કરેલા છે.
+- પ્રોડક્ટ્સ સત્તાવાર Gokul Snacks product pages સાથે જોડાયેલા છે; ભાવ અને stock માટે official website જ માન્ય છે.
+- Company photo gallery સત્તાવાર About Us / Instagram પર લઈ જાય છે. App repositoryમાં હાલ સ્વતંત્ર approved company-photo/video assets ઉપલબ્ધ નથી, તેથી generic અથવા બનાવટી company photos બતાવવામાં આવતા નથી.
+
+## Build
+- GitHub Actions workflow Java 17 અને Gradle 8.9 વડે Debug APK બનાવે છે.
+- APK માત્ર CI સફળ થયા પછી જ ઉપલબ્ધ ગણાશે.
+- Debug APK final release-signed APK નથી.
+- Firebase billing અથવા કોઈ paid service સક્રિય કરેલી નથી.
+
+## Project
+- Android package: `com.gokulsnacks.history`
+- Minimum Android: API 23
+- Target Android: API 35
