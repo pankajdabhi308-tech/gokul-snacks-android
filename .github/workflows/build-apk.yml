@@ -48,7 +48,7 @@ jobs:
           assert "કોઈ Salary કે PF ડેટા આ પેજમાં સંગ્રહાતો નથી" in html
           assert "requestEmployeeAccess" in html
           assert "GOKUL_KEYSTORE_BASE64" not in html
-          product_images = re.findall(r'https://gokulsnacks\\.com/cdn/shop/files/[^\\s"<>]+', html)
+          product_images = html.count("https://gokulsnacks.com/cdn/shop/files/")
           assert len(product_images) >= 8, f"Expected official company/product image references, got {len(product_images)}"
           for product in ("SingBhujiya_FOP", "StrawberryWaferBiscuit_FOP", "Bhakharvadi_FOP", "SaltyPunch_FOP"):
               assert product in html, f"Missing official product image: {product}"
