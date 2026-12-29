@@ -49,6 +49,7 @@ jobs:
           assert "requestEmployeeAccess" in html
           assert 'id="appViewer"' in html, "Missing in-app content viewer"
           assert "function openInApp" in html, "Missing in-app link/video/file handler"
+          assert "window.location.href=url;return;" in html, "YouTube results must remain inside the app WebView"
           assert "બધા વીડિયો એપમાં જુઓ" in html, "Missing in-app all-videos entry"
           assert "docs.google.com/gview" in html, "Missing in-app office/PDF viewer"
           assert "pic.currentSrc" in html, "Gallery images are not clickable in-app"
