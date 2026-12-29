@@ -58,6 +58,8 @@ jobs:
           assert "બધા વીડિયો એપમાં જુઓ" in html, "Missing in-app all-videos entry"
           assert "docs.google.com/gview" in html, "Missing in-app office/PDF viewer"
           assert "pic.currentSrc" in html, "Gallery images are not clickable in-app"
+          assert "Full-page Gokul snack-product wallpaper" in html, "Missing full-page snack wallpaper"
+          assert "SingBhujiya_FOP.png" in html and "StrawberryWaferBiscuit_FOP.png" in html and "Bhakharvadi_FOP.png" in html and "SaltyPunch_FOP.png" in html, "Missing snack wallpaper product layers"
           assert "Premium colourful Gokul refresh" in html
           assert "Gokul Videos" in html
           assert "GOKUL_KEYSTORE_BASE64" not in html
