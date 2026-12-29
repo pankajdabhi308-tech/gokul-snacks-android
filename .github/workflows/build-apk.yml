@@ -62,6 +62,13 @@ jobs:
           assert "SingBhujiya_FOP.png" in html and "StrawberryWaferBiscuit_FOP.png" in html and "Bhakharvadi_FOP.png" in html and "SaltyPunch_FOP.png" in html, "Missing snack wallpaper product layers"
           assert "Premium colourful Gokul refresh" in html
           assert "Gokul Videos" in html
+          assert "https://www.youtube.com/@gokulsnacks/videos" in html, "All official videos must open the channel Videos tab"
+          assert "https://gokulsnacks.com/collections/all" in html, "Missing complete official product catalogue"
+          assert "https://gokulsnacks.com/pages/all-categories" in html, "Missing official product categories"
+          assert "function openOfficial" in html and "window.location.href=url" in html, "Official pages must load as top-level WebView pages, not blocked iframes"
+          assert "https://www.youtube.com/results?search_query=" not in html, "Do not send users to generic YouTube search results"
+          assert "backdrop-filter:blur(3px)" in html, "Wallpaper must remain visible behind translucent content cards"
+          assert "Gokul — Official Photo Gallery" in html, "Missing in-app official photo gallery action"
           assert "GOKUL_KEYSTORE_BASE64" not in html
           product_images = html.count("https://gokulsnacks.com/cdn/shop/files/")
           assert product_images >= 8, f"Expected official company/product image references, got {product_images}"
