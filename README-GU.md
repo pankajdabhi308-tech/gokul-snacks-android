@@ -21,7 +21,7 @@
 ## Build
 - GitHub Actions workflow Java 17 અને Gradle 8.9 વડે Debug APK બનાવે છે.
 - APK માત્ર CI સફળ થયા પછી જ ઉપલબ્ધ ગણાશે.
-- Debug APK final release-signed APK નથી.
+- Debug APK final release-signed APK નથી. Release workflow માટે ownerએ GitHub Actions secrets `GOKUL_KEYSTORE_BASE64`, `GOKUL_KEYSTORE_PASSWORD`, `GOKUL_KEY_ALIAS`, `GOKUL_KEY_PASSWORD` set કર્યા પછી જ release-signed APK બનાવી શકાય.
 - Firebase billing અથવા કોઈ paid service સક્રિય કરેલી નથી.
 
 ## Project
