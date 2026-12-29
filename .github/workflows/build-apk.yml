@@ -49,10 +49,10 @@ jobs:
           assert "requestEmployeeAccess" in html
           assert "GOKUL_KEYSTORE_BASE64" not in html
           product_images = html.count("https://gokulsnacks.com/cdn/shop/files/")
-          assert len(product_images) >= 8, f"Expected official company/product image references, got {len(product_images)}"
+          assert product_images >= 8, f"Expected official company/product image references, got {product_images}"
           for product in ("SingBhujiya_FOP", "StrawberryWaferBiscuit_FOP", "Bhakharvadi_FOP", "SaltyPunch_FOP"):
               assert product in html, f"Missing official product image: {product}"
-          print(f"Home validation passed: {len(product_images)} official image references")
+          print(f"Home validation passed: {product_images} official image references")
           PY
       - name: Build debug APK
         run: gradle assembleDebug
