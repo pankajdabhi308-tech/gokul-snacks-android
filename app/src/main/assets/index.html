@@ -172,6 +172,9 @@ function showSection(id){document.querySelectorAll('main>.panel').forEach(x=>x.c
 function requestEmployeeAccess(e){e.preventDefault();document.getElementById('employeeMsg').textContent='સુરક્ષિત OTP અને કંપની payroll/PF backend હજી જોડાયેલ નથી. તેથી આ તબક્કે Login અથવા Salary/PF ડેટા બતાવાતો નથી. તમારી વિગતો ક્યાંય મોકલવામાં કે સંગ્રહવામાં આવી નથી.'}
 
 /* External official pages load as top-level WebView pages, never blocked iframe embeds. */
+/* Keep the Gokul home page alive when opening external media/pages.
+   Android launches external links in the browser/YouTube app; returning restores
+   the same screen, including the fixed employee shortcuts. Embedded videos stay in-page. */
 function openOfficial(url,title){if(!/^https:\/\//i.test(url))return;window.location.href=url;}
 function openInApp(rawUrl,title){
  let url=String(rawUrl||'').trim();if(!/^https?:\/\//i.test(url))return;
