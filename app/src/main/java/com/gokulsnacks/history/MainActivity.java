@@ -10,6 +10,7 @@ import android.webkit.WebSettings;
 import android.webkit.CookieManager;
 import android.view.ViewGroup;
 import android.net.Uri;
+import android.content.Intent;
 
 public class MainActivity extends Activity {
     private WebView web;
@@ -37,9 +38,15 @@ public class MainActivity extends Activity {
                     if (uri.getHost() == null) return true;
                     String url = uri.toString();
                     if (url.toLowerCase().matches(".*\\.pdf([?#].*)?$")) {
-                        url = "https://docs.google.com/gview?embedded=1&url=" + Uri.encode(url);
+                        String viewerUrl = "https://docs.google.com/gview?embedded=1&url=" + Uri.encode(url);
+                        view.loadUrl(viewerUrl);
+                        return true;
                     }
-                    view.loadUrl(url);
+                    // Open external sites in their native app/browser instead of replacing
+                    // the Gokul WebView page. This preserves the home page and fixed
+                    // Register / Salary / Payslip / PF bar when the user returns.
+                    Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                    startActivity(intent);
                 } catch (Exception ignored) { }
                 return true;
             }
